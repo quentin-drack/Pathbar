@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+if [ "$#" -eq 0 ]; then set -- .; fi
+paths=()
+for folder in "$@"; do
+    if [ ! -d "$folder" ]; then printf 'Not a directory: %s\n' "$folder" >&2; exit 1; fi
+    paths+=("$(cd -- "$folder" && pwd -P)")
+done
+base="$(cd "$(dirname "$0")" && pwd)"
+for app in "${PATHBAR_APP:-}" "$base/../Pathbar.app" "$base/../../Pathbar.app" "$HOME/Applications/Pathbar.app" /Applications/Pathbar.app; do
+    if [ -d "$app/Contents/MacOS" ] && [ -x "$app/Contents/MacOS/Pathbar" ]; then
+        exec /usr/bin/open -a "$app" "${paths[@]}"
+    fi
+done
+exec /usr/bin/open -b com.quentindrack.pathbar "${paths[@]}"

@@ -1,0 +1,9 @@
+.DS_Store
+*.app/
+*.dmg
+*.zip
+*.iconset/
+.swiftpm/
+.build/
+dist/
+.env

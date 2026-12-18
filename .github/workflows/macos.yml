@@ -1,0 +1,22 @@
+name: macOS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate resources and disk operations
+        run: ./Scripts/check.sh
+      - name: Build and verify both Mac architectures
+        run: |
+          ARCHS="arm64 x86_64" ./build.sh dist/Pathbar.app
+          archs="$(xcrun lipo -archs dist/Pathbar.app/Contents/MacOS/Pathbar)"
+          for arch in arm64 x86_64; do grep -qw "$arch" <<< "$archs"; done
+          codesign --verify --deep --strict dist/Pathbar.app
+      - name: Measure local search
+        run: |
+          swiftc -Osize Files.swift Localization.swift Tests/Speed.swift -o dist/speed
+          dist/speed
