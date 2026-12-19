@@ -1,0 +1,61 @@
+<main id="main">
+<section class="hero">
+<div>
+  <div class="label"><i></i> macOS 13+ &nbsp; / &nbsp; Logiciel libre</div>
+  <h1>Colle un chemin.<br><em>Voilà ton fichier.</em></h1>
+  <p>Pathbar est un gestionnaire de fichiers natif à deux panneaux pour Mac. Colle un chemin dans la barre d’adresse. Le fichier apparaît sélectionné dans son dossier. Ouvre la destination à côté.</p>
+  <div class="actions"><a class="btn" href="#install">Installer <span>↓</span></a><a class="second" href="{{tutorial}}"><span>▶</span> Démo de 10 s</a></div>
+  <small>Bêta {{version}} · À compiler sur ton Mac</small>
+</div>
+{{demo}}
+</section>
+<section class="steps">
+<h2>Du message au bon dossier.</h2>
+<div class="three">
+<div><kbd>⌘ L</kbd><h3>Colle le chemin</h3><p>Essaie un dossier, le chemin complet d’un fichier ou une adresse locale <code>file://</code>. Entrée révèle le fichier sans l’ouvrir.</p></div>
+<div><kbd>Tab</kbd><h3>Ouvre deux dossiers</h3><p>Fais un clic droit sur un dossier et choisis <strong>Ouvrir à côté</strong>. Tab change de panneau. Le bouton de copie indique la destination.</p></div>
+<div><kbd>⌘ Z</kbd><h3>Annule la copie</h3><p>Depuis la liste, vérifie les chemins puis confirme. La copie part à la Corbeille. L’original reste dans son dossier.</p></div>
+</div>
+<a class="link" href="{{tutorial}}">Comment coller un chemin de fichier sur Mac →</a>
+</section>
+<section class="feature">
+<div><div class="label">Recherche par nom</div><h2>Reviens au bon résultat.</h2>
+<p>« Cove » trouve quatre fichiers dans quatre dossiers. Ouvre le dossier de la carte, puis appuie sur <kbd>⌥ ←</kbd> pour retrouver la recherche et la carte sélectionnée. Affiche ces mêmes résultats en grille avec <kbd>⌘ 1</kbd>.</p>
+<a class="link" href="{{readme}}#raccourcis">Voir les raccourcis ↗</a></div>
+<video aria-label="Recherche de Cove, ouverture du dossier parent, retour à la carte et passage en grille. Démo muette." controls muted playsinline preload="none" poster="{{root}}search.png" src="{{root}}search.mp4"></video>
+</section>
+<section class="install" id="install">
+<div><div class="label">Bêta · {{version}}</div><h2>Compile Pathbar sur ton Mac.</h2>
+<p>Gratuit sous licence MIT. Il te faut macOS 13 ou ultérieur et les outils de ligne de commande Xcode. L’application notarisée reste à venir.</p>
+<a class="btn" href="{{zip}}">Télécharger les sources ↓</a>
+<a class="link" href="{{git}}/releases/tag/v{{version}}">Notes de version et empreinte ↗</a></div>
+<div><ol><li>Extrais le ZIP. Ouvre Terminal dans le dossier extrait. Si nécessaire, installe les outils avec <code>xcode-select --install</code>.</li>
+<li>Compile l’app et affiche-la dans le Finder.</li></ol>
+<pre><code>./build.sh
+open -R ../Pathbar.app</code></pre>
+<ol start="3"><li>Glisse l’app dans Applications et ouvre cette copie. Choisis <strong>Continuer</strong> pour les autorisations par dossier. L’accès complet au disque est facultatif.</li></ol></div>
+</section>
+<section class="faq"><h2>À savoir</h2>
+<details><summary>Le Finder reste-t-il disponible ?</summary><p>Le Finder reste ton gestionnaire par défaut. Après installation, tu peux aussi ouvrir un dossier depuis Terminal avec <code>open -a Pathbar .</code></p></details>
+<details><summary>Faut-il un compte ?</summary><p>Aucun compte ni service en arrière-plan. Pathbar n’intègre ni outil de suivi ni client réseau. Les dossiers cloud et les aperçus système peuvent faire appel à d’autres services. <a href="{{readme}}">En savoir plus</a></p></details>
+<details><summary>Quelles sont les langues disponibles ?</summary><p>Pathbar suit la langue du Mac. Huit langues sont incluses, dont le français, l’anglais, l’allemand, l’espagnol, l’italien, le portugais, le japonais et le chinois simplifié.</p></details>
+</section>
+</main>
+<!-- GUIDE -->
+<main id="main" class="guide">
+<div class="label">Pathbar &nbsp; / &nbsp; Démo de 10 secondes</div>
+<h1>Comment coller un chemin de fichier sur Mac</h1>
+<p>Pour ouvrir un dossier dans le Finder, appuie sur <kbd>⇧ ⌘ G</kbd> pour afficher <a href="https://support.apple.com/fr-fr/102650">Aller au dossier</a>. Si tu manipules souvent des chemins de fichiers, Pathbar garde une barre d’adresse modifiable au-dessus de deux dossiers.</p>
+<video controls muted playsinline preload="none" poster="{{root}}split.png" src="{{root}}pathbar.mp4" aria-label="Coller un chemin, copier le fichier dans Delivery et annuler. Démo muette."></video>
+<p class="caption">Démo muette avec légendes en anglais. Tous les fichiers sont fictifs.</p>
+<h2>Les cinq étapes de la vidéo</h2>
+<ol class="timeline">
+<li><time>00:00</time> Appuie sur <kbd>⌘ L</kbd> dans Pathbar puis colle le chemin de <strong>Location notes.md</strong>.</li>
+<li><time>00:02</time> Valide avec Entrée. Le dossier Studio s’ouvre et le fichier est sélectionné.</li>
+<li><time>00:04</time> Ouvre Delivery à côté de Studio. Une coche indique le panneau actif.</li>
+<li><time>00:06</time> Clique sur <strong>Copier vers Delivery</strong> et vérifie les deux dossiers.</li>
+<li><time>00:08</time> Depuis la liste, appuie sur <kbd>⌘ Z</kbd> et vérifie la demande d’annulation.</li></ol>
+<h2>Essaie avec ton propre dossier</h2>
+<p>Commence avec <code>~/Downloads</code>. Tab complète une suggestion et Échap rétablit le chemin actuel. Pour tester la copie, utilise un fichier de test et un dossier de destination vide.</p>
+<div class="actions"><a class="btn" href="{{home}}#install">Installer Pathbar ↓</a><a class="link" href="{{home}}">Retour à Pathbar →</a></div>
+</main>

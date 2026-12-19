@@ -1,10 +1,12 @@
 <p align="center"><img src="docs/media/icon.png" width="82" height="82" alt=""></p>
 <h1 align="center">Pathbar</h1>
 <p align="center"><strong>A native dual-pane file manager for macOS</strong><br>
-An editable address bar, two folders side by side and keyboard shortcuts for moving between them.</p>
+Paste a file path in the address bar, see the file selected and copy it to a second folder.</p>
 
 <p align="center">
-  <a href="#install-on-macos"><strong>Install the beta</strong></a> ·
+  <a href="https://quentin-drack.github.io/Pathbar/"><strong>Website</strong></a> ·
+  <a href="https://quentin-drack.github.io/Pathbar/paste-file-path-mac/">10-second demo</a> ·
+  <a href="#install-on-macos"><strong>Build the beta</strong></a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#keyboard-shortcuts">Shortcuts</a> ·
   <a href="docs/README.fr.md">Français</a>
@@ -26,7 +28,7 @@ Someone sends you a path to a file buried in a project folder. Press <kbd>⌘</k
 
 **Pathbar 0.4.2 is a source beta.** It runs alongside Finder on macOS 13 or later. A notarized app download is pending.
 
-1. Choose **Code → Download ZIP** on GitHub and extract the archive.
+1. [Download the 0.4.2 source ZIP](https://github.com/quentin-drack/Pathbar/releases/download/v0.4.2/Pathbar-0.4.2.zip) and extract it. See the [release notes and SHA-256](https://github.com/quentin-drack/Pathbar/releases/tag/v0.4.2).
 2. Open Terminal in the extracted folder. If you need the Xcode Command Line Tools, run `xcode-select --install` first.
 3. Build the app and reveal it in Finder.
 

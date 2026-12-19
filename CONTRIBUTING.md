@@ -47,3 +47,11 @@ Copy `Resources/en.lproj` to a new language directory such as `Resources/nl.lpro
 ## Review a change
 
 Include a test that would have caught the original issue. For file operations, cover cancellation, collisions, paths with spaces and limits of undo. For UI changes, show both appearances and check keyboard focus, a narrow window and the longest translated label. Keep the patch focused. Contributions use the [project license](LICENSE).
+
+## Website
+
+The English and French [Pathbar site](https://quentin-drack.github.io/Pathbar/) is separate from the Mac app. Building the app requires neither Node nor FFmpeg.
+
+To update the site, run `node site/build.mjs` with FFmpeg on the command line. The script rebuilds `dist/pages/` from the templates and demo media. Serve that folder with a static HTTP server supporting MP4 byte ranges. Check the language switch, keyboard gallery, both videos and the ZIP link. When releasing a new version, update the version in the generator and both README download links after publishing the matching asset.
+
+Only the generated files go at the root of the `gh-pages` branch. Review their diff before pushing. If hosting a fork, replace the canonical origin and repository in the builder and remove the original owner's Google verification tag.

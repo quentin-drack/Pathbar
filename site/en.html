@@ -1,0 +1,61 @@
+<main id="main">
+<section class="hero">
+<div>
+  <div class="label"><i></i> macOS 13+ &nbsp; / &nbsp; Open source</div>
+  <h1>Paste a path.<br><em>Find your file.</em></h1>
+  <p>Pathbar is a native dual-pane file manager for macOS. Paste a path in the address bar, see the file selected in its folder and open a second folder beside it.</p>
+  <div class="actions"><a class="btn" href="#install">Get Pathbar <span>↓</span></a><a class="second" href="{{tutorial}}"><span>▶</span> Watch 10s</a></div>
+  <small>Source beta {{version}} · Build on your Mac</small>
+</div>
+{{demo}}
+</section>
+<section class="steps">
+<h2>From a message to the right folder.</h2>
+<div class="three">
+<div><kbd>⌘ L</kbd><h3>Paste a path</h3><p>Paste a folder, a filename with its full path or a local <code>file://</code> URL. Press Return to reveal the file without opening it.</p></div>
+<div><kbd>Tab</kbd><h3>Work side by side</h3><p>Right-click a folder and choose <strong>Open Side by Side</strong>. Tab switches panes. Check the destination named on the copy button.</p></div>
+<div><kbd>⌘ Z</kbd><h3>Undo the copy</h3><p>With the file list focused, review the paths and confirm. The copy goes to Trash. The original stays in its folder.</p></div>
+</div>
+<a class="link" href="{{tutorial}}">How to paste a file path on Mac →</a>
+</section>
+<section class="feature">
+<div><div class="label">Filename search</div><h2>Go back to the result you picked.</h2>
+<p>Find “Cove” across four folders. Open the map’s parent folder, then press <kbd>⌥ ←</kbd> to return to the search with the map still selected. Press <kbd>⌘ 1</kbd> to see the same results in a grid.</p>
+<a class="link" href="{{readme}}#keyboard-shortcuts">Browse keyboard shortcuts ↗</a></div>
+<video aria-label="Search for Cove, open the parent folder, return to the map and switch to grid view. Silent demo." controls muted playsinline preload="none" poster="{{root}}search.png" src="{{root}}search.mp4"></video>
+</section>
+<section class="install" id="install">
+<div><div class="label">Source beta · {{version}}</div><h2>Build Pathbar on your Mac.</h2>
+<p>Free under the MIT license. Requires macOS 13 or later and the Xcode Command Line Tools. A notarized app download is pending.</p>
+<a class="btn" href="{{zip}}">Download source ZIP ↓</a>
+<a class="link" href="{{git}}/releases/tag/v{{version}}">Release notes and checksum ↗</a></div>
+<div><ol><li>Extract the ZIP. Open Terminal in the extracted folder. If needed, install the tools with <code>xcode-select --install</code>.</li>
+<li>Build the app and reveal it in Finder.</li></ol>
+<pre><code>./build.sh
+open -R ../Pathbar.app</code></pre>
+<ol start="3"><li>Drag the app into Applications and open that copy. Choose <strong>Continue</strong> for per-folder permissions. Full Disk Access is optional.</li></ol></div>
+</section>
+<section class="faq"><h2>Good to know</h2>
+<details><summary>Does it replace Finder?</summary><p>Finder stays the default. Use Pathbar alongside it. After installation, you can also open a folder from Terminal with <code>open -a Pathbar .</code></p></details>
+<details><summary>Does it need an account?</summary><p>No account or background service. Pathbar has no built-in analytics or network client. Cloud folders and system previews may use other services. <a href="{{readme}}#languages-and-privacy">Privacy and limits</a></p></details>
+<details><summary>Which languages are supported?</summary><p>Pathbar follows your Mac’s language preference. English, French, German, Spanish, Italian, Portuguese, Japanese and Simplified Chinese are included.</p></details>
+</section>
+</main>
+<!-- GUIDE -->
+<main id="main" class="guide">
+<div class="label">Pathbar &nbsp; / &nbsp; 10-second guide</div>
+<h1>How to paste a file path on Mac</h1>
+<p>Have a folder path? In Finder, press <kbd>⇧ ⌘ G</kbd> to open <a href="https://support.apple.com/en-us/102650">Go to Folder</a>. If you often work from a copied file path, Pathbar keeps an editable address bar above two folders.</p>
+<video controls muted playsinline preload="none" poster="{{root}}split.png" src="{{root}}pathbar.mp4" aria-label="Paste a file path, copy the file to Delivery and undo. Silent walkthrough."></video>
+<p class="caption">Silent demo with English captions. The files are fictional.</p>
+<h2>What happens in the video</h2>
+<ol class="timeline">
+<li><time>00:00</time> Press <kbd>⌘ L</kbd> in Pathbar. Paste the path to <strong>Location notes.md</strong>.</li>
+<li><time>00:02</time> Press Return. The Studio folder opens with the file selected.</li>
+<li><time>00:04</time> Open Delivery beside Studio. The active pane has a checkmark.</li>
+<li><time>00:06</time> Choose <strong>Copy to Delivery</strong> and check both folders.</li>
+<li><time>00:08</time> Press <kbd>⌘ Z</kbd> in the file list and review the prompt to undo the copy.</li></ol>
+<h2>Try it with your own folder</h2>
+<p>Start with <code>~/Downloads</code>. Use Tab to complete a suggestion or Escape to restore the current path. To try the whole sequence, use a disposable file and an empty destination folder.</p>
+<div class="actions"><a class="btn" href="{{home}}#install">Build Pathbar ↓</a><a class="link" href="{{home}}">Back to Pathbar →</a></div>
+</main>

@@ -3,7 +3,7 @@
 <p align="center"><strong>Un gestionnaire de fichiers natif à deux panneaux pour macOS</strong><br>
 Colle un chemin dans la barre d’adresse, retrouve le fichier et ouvre le dossier de destination juste à côté.</p>
 
-<p align="center"><a href="#installation"><strong>Installer la bêta</strong></a> · <a href="#captures">Captures</a> · <a href="#raccourcis">Raccourcis</a> · <a href="../README.md">English</a></p>
+<p align="center"><a href="https://quentin-drack.github.io/Pathbar/fr/"><strong>Site</strong></a> · <a href="https://quentin-drack.github.io/Pathbar/fr/coller-chemin-mac/">Démo de 10 s</a> · <a href="#installation"><strong>Compiler la bêta</strong></a> · <a href="#captures">Captures</a> · <a href="#raccourcis">Raccourcis</a> · <a href="../README.md">English</a></p>
 
 ![Pathbar sélectionne Location notes.md dans Studio, le copie dans Delivery et annule la copie.](media/pathbar.gif)
 
@@ -19,7 +19,7 @@ Essaie `~/Downloads` pour ouvrir un dossier. Pathbar accepte aussi les chemins r
 
 **La bêta 0.4.2 se compile à partir des sources** sur macOS 13 ou ultérieur. La version notarisée reste à venir.
 
-1. Choisis **Code → Download ZIP** sur GitHub puis extrais l’archive.
+1. [Télécharge les sources de la version 0.4.2](https://github.com/quentin-drack/Pathbar/releases/download/v0.4.2/Pathbar-0.4.2.zip) puis extrais le ZIP. Consulte les [notes de version et l’empreinte SHA-256](https://github.com/quentin-drack/Pathbar/releases/tag/v0.4.2).
 2. Ouvre Terminal dans le dossier extrait. Si nécessaire, installe les outils de ligne de commande Xcode avec `xcode-select --install`.
 3. Compile l’app et affiche-la dans le Finder.
 
