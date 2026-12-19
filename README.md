@@ -1,46 +1,69 @@
-# Pathbar
+<p align="center"><img src="docs/media/icon.png" width="82" height="82" alt=""></p>
+<h1 align="center">Pathbar</h1>
+<p align="center"><strong>A native dual-pane file manager for macOS</strong><br>
+An editable address bar, two folders side by side and keyboard shortcuts for moving between them.</p>
 
-**Paste a file path with ⌘L, see the file in its folder and move it to a second pane.**
+<p align="center">
+  <a href="#install-on-macos"><strong>Install the beta</strong></a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#keyboard-shortcuts">Shortcuts</a> ·
+  <a href="docs/README.fr.md">Français</a>
+</p>
 
-A native dual-pane file manager for macOS by [Quentin Drack](#license). Built with Swift and AppKit. Works alongside Finder, with no account, background service or third-party runtime.
+![Paste a file path in Pathbar, reveal Location notes.md in Studio, copy it to Delivery in the second pane and undo the copy.](docs/media/pathbar.gif)
 
-[Try the beta](#try-the-beta) · [Français](docs/README.fr.md) · [Build and test](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [MIT](LICENSE)
+<p align="center">By <strong>Quentin Drack</strong> · Swift and AppKit · macOS 13+ · <a href="LICENSE">MIT license</a></p>
 
-![Pathbar opens a file path, selects Location notes.md, copies it to Delivery in the second pane and undoes the copy.](docs/media/pathbar.gif)
+## Open a file path on Mac
 
-## Try the beta
+Someone sends you a path to a file buried in a project folder. Press <kbd>⌘</kbd> <kbd>L</kbd>, paste the path and press **Return**. Pathbar opens the containing folder with the file selected. You can see what sits next to it before you open it.
 
-Pathbar 0.4.2 targets macOS 13 or later. The local beta is ad hoc signed. A signed and notarized public download is pending. To try the app now, download the source archive, extract it, and open Terminal in the source folder. Install the Xcode Command Line Tools with `xcode-select --install` if needed.
+- Try `~/Downloads` to jump to a folder. Local `file://` URLs and relative paths work too.
+- Press **Tab** to complete a suggestion or **Escape** to restore the current path.
+- Click a folder in the breadcrumb trail to go up. Press **⌘⌥C** to copy the selected path.
+
+## Install on macOS
+
+**Pathbar 0.4.2 is a source beta.** It runs alongside Finder on macOS 13 or later. A notarized app download is pending.
+
+1. Choose **Code → Download ZIP** on GitHub and extract the archive.
+2. Open Terminal in the extracted folder. If you need the Xcode Command Line Tools, run `xcode-select --install` first.
+3. Build the app and reveal it in Finder.
 
 ```sh
 ./build.sh
 open -R ../Pathbar.app
 ```
 
-Finder selects the new build. Drag Pathbar.app into Applications before opening it so you authorize the copy you intend to use. Finder remains your default. To uninstall, quit and remove the app. No login item is installed.
+Drag the selected **Pathbar.app** into Applications and open that copy. Choose **Continue** to keep the usual per-folder prompts. Full Disk Access is optional. [Review folder access](#folder-access) before granting it.
 
-### First launch and folder access
+Finder stays your default. There is no account, login item or third-party runtime. To uninstall, quit Pathbar and remove the app.
 
-Each Mac user sees the setup dialog once. The setup button opens Settings and leaves the decision to you. Choose **Continue** to keep per-folder permissions. macOS may ask when you first open a protected location.
+## Work with two folders side by side
 
-To reduce repeated requests, you can optionally grant **Full Disk Access**. This includes sensitive data such as email and messages. Only grant it to a build you trust.
+Right-click a folder or a sidebar shortcut and choose **Open Side by Side**. The checkmark and outline identify the active pane. Press **Tab** to switch sides. The copy and move buttons name the destination.
 
-1. Choose **Set Up Full Disk Access…**. Finder selects the running app and Pathbar opens System Settings.
-2. Under **Privacy & Security → Full Disk Access**, enable Pathbar. If missing, drag the selected app into the list or use **+**. Confirm in macOS and reopen Pathbar if prompted.
-3. Use **Pathbar → Folder Access…** to revisit setup. Revoke access in the same system settings. A rebuilt app may need fresh approval.
+![The active Studio folder on the left and Delivery on the right, with a copy of Location notes.md selected in both panes.](docs/media/split.png)
 
-Pathbar remembers that it showed the dialog. Only macOS can grant access. [Apple’s guide to disk permissions](https://support.apple.com/en-us/149699)
+**Try it safely.** Copy a disposable file to the other pane. With the file list focused, press **⌘Z** and review the paths before confirming. The copy goes to Trash and the original stays in place.
 
-## A one-minute tour
+## Search subfolders and return to your results
 
-1. **Paste a path** with ⌘L. Try `~/Downloads`, a local `file://` URL or the path to a file. Return selects the file in its folder. Tab completes a suggestion. Escape restores the current location.
-2. **Look around.** Click a breadcrumb to move up. Use ⌘F to search names. Toggle subfolders to change scope. Choose *Show all results* to go beyond the first 500 matches.
-3. **Open a second folder.** Right-click a folder or sidebar shortcut and choose *Open Side by Side*. The outlined pane with a checkmark is the source. Transfer buttons point toward the destination. Tab switches panes.
-4. **Try a copy** with a disposable file. ⌘Z in the file list offers to undo it. Review the paths in the confirmation before proceeding.
+Press **⌘F** and search by filename. In this example, `Cove` finds four files in four folders. Right-click a result and choose **Open Parent Folder**. Go back with **⌥←** to recover the query and selection. Press **⌘1** to see those same results in a grid.
 
-![Two folders with the source outlined and the destination in the transfer buttons](docs/media/split.png)
+![A search for Cove, a visit to the Boards folder, then a return to the selected map and a switch to grid view.](docs/media/search.gif)
 
-## Everyday controls
+## Screenshots
+
+Open any still at full size. The demo uses a temporary volume called `Fieldwork` with fictional project files. All frames come from the app’s content view. The captions and highlights are part of the walkthrough.
+
+| Address bar and file selection | Two folders in dark mode |
+| --- | --- |
+| [![A selected file and its full path](docs/media/path.png)](docs/media/path.png) | [![Copy from Studio to Delivery](docs/media/split.png)](docs/media/split.png) |
+| **Search by filename** | **Grid in light mode** |
+| [![Four matches with their folder locations](docs/media/search.png)](docs/media/search.png) | [![Folders, documents and an image thumbnail in grid view](docs/media/grid.png)](docs/media/grid.png) |
+
+## Keyboard shortcuts
 
 | Gesture | Action |
 | --- | --- |
@@ -56,13 +79,23 @@ Pathbar remembers that it showed the dialog. Only macOS can grant access. [Apple
 
 Use the context menu on an item, a selection, an empty area, a shortcut or a tab. Use **Pathbar → Restore tabs on launch** to remember folders, split panes and view modes. It starts off. Turning it off clears the saved workspace.
 
-![Grid view in light appearance](docs/media/grid.png)
-
 ## Finder and Terminal
 
 Once the app is installed, select a folder and look for **Open in Pathbar** under Finder’s Services menu. macOS controls service visibility. You can also drag a folder onto the app or run `open -a Pathbar .`. The app requests an alternate folder handler role.
 
 Run `./bin/pathbar .` from the source directory. For an optional shell command, copy `bin/pathbar` to a directory on your PATH after installing the app. It accepts multiple folder paths. Set `PATHBAR_APP` to choose a specific app bundle.
+
+## Folder access
+
+Each Mac user sees the setup dialog once. The setup button opens Settings and leaves the decision to you. Choose **Continue** to keep per-folder permissions. macOS may ask when you first open a protected location.
+
+To reduce repeated requests, you can optionally grant **Full Disk Access**. This includes sensitive data such as email and messages. Only grant it to a build you trust.
+
+1. Choose **Set Up Full Disk Access…**. Finder selects the running app and Pathbar opens System Settings.
+2. Under **Privacy & Security → Full Disk Access**, enable Pathbar. If missing, drag the selected app into the list or use **+**. Confirm in macOS and reopen Pathbar if prompted.
+3. Use **Pathbar → Folder Access…** to revisit setup. Revoke access in the same system settings. A rebuilt app may need fresh approval.
+
+Pathbar remembers that it showed the dialog. Only macOS can grant access. [Apple’s guide to disk permissions](https://support.apple.com/en-us/149699)
 
 ## File handling and limits
 
@@ -77,6 +110,10 @@ Run `./bin/pathbar .` from the source directory. For an optional shell command, 
 English, French, German, Spanish, Italian, Portuguese, Japanese and Simplified Chinese are bundled. The app follows macOS language preferences. English is the fallback. Region settings control dates, times and file sizes. System folder labels can be translated while copied paths stay literal.
 
 No analytics or network client is included. macOS may request access to folders. Opening files, invoking system previews, using Share or browsing cloud locations may involve other apps or system services. Favorites and optional session paths use local preferences. Error details can contain personal paths. Redact them before sharing.
+
+## Contribute
+
+Start with the [build and test guide](CONTRIBUTING.md) or browse the [release notes](CHANGELOG.md). To report a problem, include your macOS version and a small example with disposable files. Remove personal paths, names and screenshots of private folders before sharing.
 
 ## License
 

@@ -26,6 +26,12 @@ The first command creates a host build one level above the repository. The secon
 
 The UI tests require a graphical login. They use separate identifiers and preferences, plus a private pasteboard. The smoke and volume tests use Trash for disposable files. The demo writes a copy to the test volume then undoes the copy. A Finder service menu check, VoiceOver session and first launch after downloading should be done separately.
 
+## Refresh the README media
+
+Run `./Scripts/demo.sh` in a graphical Mac session with FFmpeg on the PATH. The script creates a temporary APFS volume called Fieldwork and exits if that mount point already exists. It uses an isolated clipboard, fictional folders and only the app content view. The two GIFs step through actual app states with captions and focus outlines. The script also writes four unannotated screenshots, the app icon and a 1280 × 640 social preview to `docs/media`.
+
+Review every frame before committing. Check that the demonstration stays under `/Volumes/Fieldwork` and that no personal files, favorites, notifications, user names or account details appear. Update both README files if the gestures change.
+
 ## Source map
 
 - `main.swift`, `Menus.swift`, `Integration.swift` manage the window, commands, preferences and folder events.
