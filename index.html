@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathbar — Native dual-pane file manager for macOS</title>
+<meta name="description" content="A free, open-source macOS file manager with an editable address bar, two panes and tabs. Paste a path, find a file and return to your search. Built in Swift and AppKit.">
+<meta name="author" content="Quentin Drack">
+<meta name="google-site-verification" content="xV8EwYmQacGe4ZJbHBd5LZlOTCQ0e_LCg6S6lPCYt8c">
+<link rel="canonical" href="https://quentin-drack.github.io/Pathbar/">
+<link rel="alternate" hreflang="en" href="https://quentin-drack.github.io/Pathbar/">
+<link rel="alternate" hreflang="fr" href="https://quentin-drack.github.io/Pathbar/fr/">
+<link rel="alternate" hreflang="x-default" href="https://quentin-drack.github.io/Pathbar/">
+<link rel="icon" href="./icon.png"><link rel="stylesheet" href="./style.css">
+<meta property="og:url" content="https://quentin-drack.github.io/Pathbar/"><meta property="og:type" content="website">
+<meta property="og:title" content="Pathbar — Native dual-pane file manager for macOS"><meta property="og:description" content="A free, open-source macOS file manager with an editable address bar, two panes and tabs. Paste a path, find a file and return to your search. Built in Swift and AppKit.">
+<meta property="og:site_name" content="Pathbar by Quentin Drack"><meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://quentin-drack.github.io/Pathbar/social.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Copy between Studio and Delivery in two panes.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://quentin-drack.github.io/Pathbar/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"Pathbar","url":"https://quentin-drack.github.io/Pathbar/","description":"A free, open-source macOS file manager with an editable address bar, two panes and tabs. Paste a path, find a file and return to your search. Built in Swift and AppKit.","inLanguage":"en","creator":{"@type":"Person","name":"Quentin Drack","url":"https://github.com/quentin-drack"},"@type":"SoftwareApplication","operatingSystem":"macOS 13+","softwareVersion":"0.4.2","applicationCategory":"UtilitiesApplication","license":"https://github.com/quentin-drack/Pathbar/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script defer src="./demo.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./"><img width="42" height="42" alt="" src="./icon.png">Pathbar</a>
+<nav aria-label="Main"><a class="optional" href="./paste-file-path-mac/">Video guide</a><a class="optional" href="./#install">Installation</a><a hreflang="fr" lang="fr" href="./fr/">Français</a><a class="github" href="https://github.com/quentin-drack/Pathbar">GitHub ↗</a></nav></header><main id="main">
+<section class="hero">
+<div>
+  <div class="label"><i></i> macOS 13+ &nbsp; / &nbsp; Open source</div>
+  <h1>Paste a path.<br><em>Find your file.</em></h1>
+  <p>Pathbar is a native dual-pane file manager for macOS. Paste a path in the address bar, see the file selected in its folder and open a second folder beside it.</p>
+  <div class="actions"><a class="btn" href="#install">Get Pathbar <span>↓</span></a><a class="second" href="./paste-file-path-mac/"><span>▶</span> Watch 10s</a></div>
+  <small>Source beta 0.4.2 · Build on your Mac</small>
+</div>
+<div class="showcase">
+  <a id="zoom" href="./split.png"><img id="shot" width="1160" height="640" fetchpriority="high" src="./split.png" alt="Copy between Studio and Delivery in two panes."></a>
+  <div class="switcher" role="group" aria-label="Preview"><button data-image="./split.png" data-alt="Copy between Studio and Delivery in two panes." aria-pressed="true">Dual pane</button><button data-image="./path.png" data-alt="Location notes.md selected in its parent folder." aria-pressed="false">Address bar</button><button data-image="./search.png" data-alt="Four results for Cove in four subfolders." aria-pressed="false">Search</button><button data-image="./grid.png" data-alt="Project files and thumbnails in grid view." aria-pressed="false">Grid</button></div>
+  </div>
+</section>
+<section class="steps">
+<h2>From a message to the right folder.</h2>
+<div class="three">
+<div><kbd>⌘ L</kbd><h3>Paste a path</h3><p>Paste a folder, a filename with its full path or a local <code>file://</code> URL. Press Return to reveal the file without opening it.</p></div>
+<div><kbd>Tab</kbd><h3>Work side by side</h3><p>Right-click a folder and choose <strong>Open Side by Side</strong>. Tab switches panes. Check the destination named on the copy button.</p></div>
+<div><kbd>⌘ Z</kbd><h3>Undo the copy</h3><p>With the file list focused, review the paths and confirm. The copy goes to Trash. The original stays in its folder.</p></div>
+</div>
+<a class="link" href="./paste-file-path-mac/">How to paste a file path on Mac →</a>
+</section>
+<section class="feature">
+<div><div class="label">Filename search</div><h2>Go back to the result you picked.</h2>
+<p>Find “Cove” across four folders. Open the map’s parent folder, then press <kbd>⌥ ←</kbd> to return to the search with the map still selected. Press <kbd>⌘ 1</kbd> to see the same results in a grid.</p>
+<a class="link" href="https://github.com/quentin-drack/Pathbar/blob/main/README.md#keyboard-shortcuts">Browse keyboard shortcuts ↗</a></div>
+<video aria-label="Search for Cove, open the parent folder, return to the map and switch to grid view. Silent demo." controls muted playsinline preload="none" poster="./search.png" src="./search.mp4"></video>
+</section>
+<section class="install" id="install">
+<div><div class="label">Source beta · 0.4.2</div><h2>Build Pathbar on your Mac.</h2>
+<p>Free under the MIT license. Requires macOS 13 or later and the Xcode Command Line Tools. A notarized app download is pending.</p>
+<a class="btn" href="https://github.com/quentin-drack/Pathbar/releases/download/v0.4.2/Pathbar-0.4.2.zip">Download source ZIP ↓</a>
+<a class="link" href="https://github.com/quentin-drack/Pathbar/releases/tag/v0.4.2">Release notes and checksum ↗</a></div>
+<div><ol><li>Extract the ZIP. Open Terminal in the extracted folder. If needed, install the tools with <code>xcode-select --install</code>.</li>
+<li>Build the app and reveal it in Finder.</li></ol>
+<pre><code>./build.sh
+open -R ../Pathbar.app</code></pre>
+<ol start="3"><li>Drag the app into Applications and open that copy. Choose <strong>Continue</strong> for per-folder permissions. Full Disk Access is optional.</li></ol></div>
+</section>
+<section class="faq"><h2>Good to know</h2>
+<details><summary>Does it replace Finder?</summary><p>Finder stays the default. Use Pathbar alongside it. After installation, you can also open a folder from Terminal with <code>open -a Pathbar .</code></p></details>
+<details><summary>Does it need an account?</summary><p>No account or background service. Pathbar has no built-in analytics or network client. Cloud folders and system previews may use other services. <a href="https://github.com/quentin-drack/Pathbar/blob/main/README.md#languages-and-privacy">Privacy and limits</a></p></details>
+<details><summary>Which languages are supported?</summary><p>Pathbar follows your Mac’s language preference. English, French, German, Spanish, Italian, Portuguese, Japanese and Simplified Chinese are included.</p></details>
+</section>
+</main>
+<footer><span>Pathbar by <a href="https://github.com/quentin-drack">Quentin Drack</a></span><nav aria-label="Resources"><a href="https://github.com/quentin-drack/Pathbar/blob/main/README.md">README</a><a href="https://github.com/quentin-drack/Pathbar/blob/main/LICENSE">MIT</a><a href="https://github.com/quentin-drack/Pathbar/issues">Report a bug</a></nav></footer>
+</body></html>
