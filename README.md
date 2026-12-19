@@ -1,23 +1,35 @@
 # Pathbar
 
-**Paste a path. See where you are. Move files between two folders.**
+**Paste a file path with ⌘L, see the file in its folder and move it to a second pane.**
 
-A lightweight file browser for macOS by [Quentin Drack](#license). Built with Swift and AppKit. Works alongside Finder, with no account, background service or third-party runtime.
+A native dual-pane file manager for macOS by [Quentin Drack](#license). Built with Swift and AppKit. Works alongside Finder, with no account, background service or third-party runtime.
 
-[Français](docs/README.fr.md) · [Build and test](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [MIT](LICENSE)
+[Try the beta](#try-the-beta) · [Français](docs/README.fr.md) · [Build and test](CONTRIBUTING.md) · [Release notes](CHANGELOG.md) · [MIT](LICENSE)
 
 ![Pathbar opens a file path, selects Location notes.md, copies it to Delivery in the second pane and undoes the copy.](docs/media/pathbar.gif)
 
 ## Try the beta
 
-Pathbar 0.4.0 targets macOS 13 or later. The local beta is ad hoc signed. A signed and notarized public download is pending. To try the app now, download the source archive, extract it, and open Terminal in the source folder. Install the Xcode Command Line Tools with `xcode-select --install` if needed.
+Pathbar 0.4.2 targets macOS 13 or later. The local beta is ad hoc signed. A signed and notarized public download is pending. To try the app now, download the source archive, extract it, and open Terminal in the source folder. Install the Xcode Command Line Tools with `xcode-select --install` if needed.
 
 ```sh
 ./build.sh
-open ../Pathbar.app
+open -R ../Pathbar.app
 ```
 
-This creates a native build for your Mac. To keep it, drag Pathbar.app into Applications. Finder remains your default. To uninstall, quit and remove the app. No login item is installed.
+Finder selects the new build. Drag Pathbar.app into Applications before opening it so you authorize the copy you intend to use. Finder remains your default. To uninstall, quit and remove the app. No login item is installed.
+
+### First launch and folder access
+
+Each Mac user sees the setup dialog once. The setup button opens Settings and leaves the decision to you. Choose **Continue** to keep per-folder permissions. macOS may ask when you first open a protected location.
+
+To reduce repeated requests, you can optionally grant **Full Disk Access**. This includes sensitive data such as email and messages. Only grant it to a build you trust.
+
+1. Choose **Set Up Full Disk Access…**. Finder selects the running app and Pathbar opens System Settings.
+2. Under **Privacy & Security → Full Disk Access**, enable Pathbar. If missing, drag the selected app into the list or use **+**. Confirm in macOS and reopen Pathbar if prompted.
+3. Use **Pathbar → Folder Access…** to revisit setup. Revoke access in the same system settings. A rebuilt app may need fresh approval.
+
+Pathbar remembers that it showed the dialog. Only macOS can grant access. [Apple’s guide to disk permissions](https://support.apple.com/en-us/149699)
 
 ## A one-minute tour
 
@@ -54,11 +66,11 @@ Run `./bin/pathbar .` from the source directory. For an optional shell command, 
 
 ## File handling and limits
 
-- **Transfers.** Drag within Pathbar to move, or hold Option to copy. Drops from Finder copy. Cut prepares a move inside Pathbar. Escape in the file list cancels the pending cut. Existing names get numbered copies during transfers. A rename to an occupied name fails.
+- **Transfers.** Drag within Pathbar to move, or hold Option to copy. Drops from Finder copy. Cut prepares a move inside Pathbar. Escape in the file list cancels the pending cut. Existing names get numbered copies during transfers. A rename to an occupied name fails. If search results include a selected folder and its children, transfers and Trash handle that folder once.
 - **Across volumes.** Pathbar stages a copy on the target volume. For moves it compares file bytes and link targets before sending the source to Trash. If the source cannot be trashed, check both locations and the error report. A second copy can remain. Try a small test before using removable drives, network storage or cloud providers.
 - **Progress.** The byte counter covers the current copy. Scanning folders and verifying bytes can take more time. Cancel requests a stop during copying or between operations. Completed items remain. Review the last batch of failures under *Go → Last errors*.
-- **Undo.** Up to 30 batches are kept in memory. Restoring a trashed item needs the original to remain in Trash and its original path to be free. Undoing copies checks metadata throughout the tree. Review contents before confirming. You can skip a blocked undo to reach earlier ones. This drops that undo record, leaving the files where they are.
-- **Search.** Filename search runs locally. Recursive search skips package contents and does not descend into symbolic links. A live watcher tracks changes at the open folder level. Refresh to rerun deeper searches. Showing all matches uses more time and memory.
+- **Undo.** Up to 30 batches are kept in memory. Restoring a trashed item needs the original to remain in Trash and its original path to be free. After creating and renaming a file, use ⌘Z twice to undo both steps. Undoing copies checks metadata throughout the tree. Review contents before confirming. You can skip a blocked undo to reach earlier ones. This drops that undo record, leaving the files where they are.
+- **Search.** Filename search runs locally. Recursive search skips package contents and does not descend into symbolic links. A live watcher tracks changes at the open folder level. Refresh to rerun deeper searches. The first page shows up to 500 matches. A further match enables *Show all results*, which uses more time and memory.
 
 ## Languages and privacy
 

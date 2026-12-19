@@ -21,6 +21,45 @@ let fm = FileManager.default
         let folderLink = root.appendingPathComponent("Alias")
         try fm.createSymbolicLink(at: folderLink, withDestinationURL: spaced)
         check(Entry.isFolder(folderLink) && Entry(folderLink).folder, "folder symlink")
+        let similar = root.appendingPathComponent("Project X")
+        check(Disk.selectionRoots([file, spaced, similar, file]).map(\.path) == [spaced.path, similar.path],
+            "nested selection ignores order and respects component boundaries")
+        check(Disk.selectionRoots([folderLink, file, spaced]).map(\.path) == [folderLink.path, spaced.path],
+            "selected symbolic link stays separate")
+        let nestedTarget = root.appendingPathComponent("Transfer")
+        _ = try Disk.create(nestedTarget, folder: true)
+        let roots = Disk.selectionRoots([spaced, file])
+        let copies = try roots.map { try Disk.transfer($0, into: nestedTarget, move: false) }
+        check(try copies.count == 1 && fm.contentsOfDirectory(atPath: nestedTarget.path) == ["Project "]
+            && Data(contentsOf: copies[0].to.appendingPathComponent("notes.txt")) == Data("Hello".utf8),
+            "copy a parent and child only once")
+        let moves = try Disk.selectionRoots([file, spaced]).map { try Disk.transfer($0, into: nestedTarget, move: true) }
+        check(moves.count == 1 && FileID(file) == nil, "move a parent and child only once")
+        _ = try moves[0].reverse()
+        check(FileID(file) != nil, "restore nested move")
+
+        let initial = root.appendingPathComponent("created.txt")
+        let newName = root.appendingPathComponent("renamed.txt")
+        var created = try Disk.create(initial, folder: false)
+        let rename = try Disk.move(initial, newName)
+        let back = try rename.reverse()
+        created.recordRestoredMove(rename, back)
+        try created.checkUnmodified()
+        check(FileID(initial) == created.id, "create, rename and undo keeps the creation undoable")
+        var edited = try Disk.transfer(file, into: root, move: false)
+        let external = try Disk.move(edited.to, newName)
+        let writer = try FileHandle(forWritingTo: newName)
+        try writer.write(contentsOf: Data("World".utf8))
+        try writer.close()
+        let returned = try external.reverse()
+        edited.recordRestoredMove(external, returned)
+        check((try? edited.checkUnmodified()) == nil, "same-size edits during rename block undo")
+        var priorEdit = try Disk.transfer(file, into: root, move: false)
+        try fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: priorEdit.to.path)
+        let renameEdited = try Disk.move(priorEdit.to, newName)
+        priorEdit.recordRestoredMove(renameEdited, try renameEdited.reverse())
+        check((try? priorEdit.checkUnmodified()) == nil, "prior metadata edit still blocks undo")
+
         let linkCopy = try Disk.transfer(folderLink, into: plain, move: false)
         check(try Stamp(linkCopy.to).type == S_IFLNK, "copy link as link")
         let app = root.appendingPathComponent("Widget.app", isDirectory: true)

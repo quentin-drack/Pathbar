@@ -1,5 +1,18 @@
 # Release notes
 
+## 0.4.2 · Beta
+
+- Transfer a folder and its selected descendants once in a recursive search. The same rule applies to duplicates, cuts and Trash.
+- Undo a rename and then the original creation or copy. A modification before or during the rename still blocks destructive undo.
+- Show the full-results button only when another match exists beyond the first 500.
+- Test the localized Finder service and the first-launch setup in addition to the file browser.
+
+## 0.4.1 · Beta
+
+- Each user gets one optional folder access setup before saved tabs and incoming folders open. Revisit it from the Pathbar menu.
+- The setup button reveals the running copy in Finder and opens Full Disk Access in System Settings. Users approve or revoke access in macOS.
+- The setup dialog is available in all eight languages. The launch test verifies automatic and manual presentation without granting permissions.
+
 ## 0.4.0 · Beta · 2026-12-19
 
 - Pathbar keeps literal folder paths through navigation and restores search scope, selection, sorting and scroll position with Back and Forward.

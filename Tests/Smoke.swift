@@ -37,6 +37,8 @@ func smoke(_ b: Browser) {
     }
     if let expected = ProcessInfo.processInfo.environment["CHECK_LANGUAGE"] {
         let language = Bundle.main.preferredLocalizations.first ?? "?"
+        let service = Bundle.main.localizedString(forKey: "Open in Pathbar", value: "", table: "ServicesMenu")
+        check(!service.isEmpty && (service == "Open in Pathbar") == (expected == "en"), "Finder service " + expected)
         let header = b.pane.list.tableColumns[0].title
         let names = [
             "fr": "Nom", "en": "Name", "de": "Name", "es": "Nombre", "it": "Nome", "pt": "Nome", "ja": "名前",
@@ -309,7 +311,7 @@ func smoke(_ b: Browser) {
             }
             b.win.endSheet(sheet, returnCode: .alertFirstButtonReturn)
         case 23:
-            if b.win.attachedSheet != nil { return }
+            guard b.win.attachedSheet == nil, b.changes.last?.first?.to.lastPathComponent == tr("Untitled.txt") else { return }
             check(FileID(folder.appendingPathComponent(tr("Untitled.txt"))) != nil, "create from sheet")
             b.newFolder()
         case 24:
@@ -319,7 +321,7 @@ func smoke(_ b: Browser) {
             }
             b.win.endSheet(sheet, returnCode: .alertFirstButtonReturn)
         case 25:
-            if b.win.attachedSheet != nil { return }
+            guard b.win.attachedSheet == nil, b.changes.last?.first?.to.lastPathComponent == tr("New Folder") else { return }
             check(FileID(folder.appendingPathComponent(tr("New Folder"))) != nil, "create folder from sheet")
             b.pane.load(tr("Untitled.txt"))
         case 26:
@@ -332,7 +334,7 @@ func smoke(_ b: Browser) {
             field.stringValue = "Rendez-vous.txt"
             b.win.endSheet(sheet, returnCode: .alertFirstButtonReturn)
         case 28:
-            if b.win.attachedSheet != nil { return }
+            guard b.win.attachedSheet == nil, b.changes.last?.first?.to.lastPathComponent == "Rendez-vous.txt" else { return }
             check(FileID(folder.appendingPathComponent("Rendez-vous.txt")) != nil, "rename from sheet")
             b.pane.load("Rendez-vous.txt")
         case 29:
@@ -478,8 +480,56 @@ func smoke(_ b: Browser) {
                     && FileID(dir.appendingPathComponent("Kept.txt")) != nil,
                 "preserve replacement during confirmation")
             b.win.endSheet(sheet, returnCode: .alertFirstButtonReturn)
-        default:
+        case 53:
             if b.win.attachedSheet != nil { return }
+            let child = dir.appendingPathComponent("Documents/Test été.txt")
+            let parent = child.deletingLastPathComponent()
+            b.write([child, parent], cut: true)
+            check(b.files(b.clipboard).map(\.path) == [parent.path], "nested cut keeps one clipboard root")
+            b.cancelCut()
+            b.transfer([parent, child], to: dir.appendingPathComponent("Photos "), move: false)
+        case 54:
+            let target = dir.appendingPathComponent("Photos ")
+            check(b.changes.last?.count == 1 && FileID(target.appendingPathComponent("Documents/Test été.txt")) != nil
+                && FileID(target.appendingPathComponent("Test été.txt")) == nil, "one copy for overlapping selection")
+            b.transfer([dir.appendingPathComponent("Documents/Test été.txt"), dir.appendingPathComponent("Documents")],
+                to: target, move: true)
+        case 55:
+            check(b.win.attachedSheet == nil && b.changes.last?.count == 1
+                && FileID(dir.appendingPathComponent("Photos /Documents 2/Test été.txt")) != nil,
+                "move overlapping selection without partial failure")
+            b.undoFiles()
+        case 56:
+            check(FileID(dir.appendingPathComponent("Documents/Test été.txt")) != nil, "undo grouped move")
+            b.newFile()
+        case 57:
+            guard let sheet = b.win.attachedSheet, let field = sheet.initialFirstResponder as? NSTextField else { return }
+            field.stringValue = "Undo creation.txt"
+            b.win.endSheet(sheet, returnCode: .alertFirstButtonReturn)
+        case 58:
+            guard b.win.attachedSheet == nil, b.changes.last?.first?.to.lastPathComponent == "Undo creation.txt" else { return }
+            check(b.selected?.lastPathComponent == "Undo creation.txt", "created item selected for rename")
+            b.rename()
+        case 59:
+            guard let sheet = b.win.attachedSheet, let field = sheet.initialFirstResponder as? NSTextField else { return }
+            field.stringValue = "Undo rename.txt"
+            b.win.endSheet(sheet, returnCode: .alertFirstButtonReturn)
+        case 60:
+            guard b.win.attachedSheet == nil, b.changes.last?.first?.to.lastPathComponent == "Undo rename.txt" else { return }
+            check(b.selected?.lastPathComponent == "Undo rename.txt", "renamed item selected")
+            b.undoFiles()
+        case 61:
+            guard let creation = b.changes.last?.first else { return }
+            check(creation.to.lastPathComponent == "Undo creation.txt" && (try? creation.checkUnmodified()) != nil,
+                "history allows undo after reverting rename")
+            b.undoFiles()
+        case 62:
+            guard let sheet = b.win.attachedSheet else { return }
+            b.win.endSheet(sheet, returnCode: .alertFirstButtonReturn)
+        default:
+            guard b.win.attachedSheet == nil, b.changes.last?.first?.to.lastPathComponent != "Undo creation.txt" else { return }
+            check(FileID(dir.appendingPathComponent("Undo creation.txt")) == nil
+                && FileID(dir.appendingPathComponent("Undo rename.txt")) == nil, "two successive undos in the UI")
             b.clipboard.releaseGlobally()
             exit(0)
         }

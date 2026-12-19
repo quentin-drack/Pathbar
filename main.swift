@@ -123,6 +123,7 @@ final class Browser: NSObject, NSApplicationDelegate, NSSearchFieldDelegate, NSW
     let across = NSButton(), relocate = NSButton(), transferGroup = NSStackView()
     let pasteButton = NSButton(), previewButton = NSButton()
     var queuedURLs = [URL]()
+    var settingUpAccess = false
     var tabs = [Tab](), index = 0, closed = [[URL]]()
     var tab: Tab { tabs[index] }
     var pane: Pane { tab.active }
@@ -164,6 +165,8 @@ final class Browser: NSObject, NSApplicationDelegate, NSSearchFieldDelegate, NSW
             win.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
             NSApp.servicesProvider = self
+            // Let the user decide before restored tabs or Finder open protected locations.
+            offerFolderAccessOnce()
             if !restoreSession() { pane.load(home) }
             if !queuedURLs.isEmpty {
                 receive(queuedURLs)

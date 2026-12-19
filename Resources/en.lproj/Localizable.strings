@@ -153,3 +153,9 @@
 "⌘L  Path     ⌘F  Search     ⌘T  Tab     Space  Preview" = "⌘L  Path     ⌘F  Search     ⌘T  Tab     Space  Preview";
 "Completed" = "Completed";
 "Restore originals and trash transferred copies?" = "Restore originals and trash transferred copies?";
+"Folder Access…" = "Folder Access…";
+"To avoid separate folder prompts, add this copy of Pathbar in System Settings → Privacy & Security → Full Disk Access. You can turn it off there too. This also allows access to private data such as email. Restart Pathbar if prompted." = "To avoid separate folder prompts, add this copy of Pathbar in System Settings → Privacy & Security → Full Disk Access. You can turn it off there too. This also allows access to private data such as email. Restart Pathbar if prompted.";
+"To keep per-folder permissions, just continue." = "To keep per-folder permissions, just continue.";
+"Set Up Full Disk Access…" = "Set Up Full Disk Access…";
+"Finder will select this app. Drag it into the access list or use the + button." = "Finder will select this app. Drag it into the access list or use the + button.";
+"Continue" = "Continue";

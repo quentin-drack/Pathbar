@@ -143,11 +143,12 @@ struct Listing {
                 if query.isEmpty || url.lastPathComponent.localizedStandardContains(query)
                     || systemFolderName(url)?.localizedStandardContains(query) == true
                 {
-                    result.rows.append(Entry(url))
+                    // Only an additional match proves the current page is incomplete.
                     if !query.isEmpty && result.rows.count == limit {
                         result.limited = true
                         return result
                     }
+                    result.rows.append(Entry(url))
                 }
                 if !query.isEmpty && deep {
                     let info = try? url.resourceValues(forKeys: [

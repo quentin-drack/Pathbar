@@ -8,6 +8,11 @@ import Foundation
         defer { try? fm.removeItem(at: dir) }
         for i in 1...5000 {
             try Data().write(to: dir.appendingPathComponent("Document-\(i).txt"))
+            if (499...501).contains(i) {
+                let page = try Listing.read(dir, query: "doc", deep: true, hidden: false, focused: nil, cancelled: { false })
+                precondition(page.rows.count == min(i, 500) && page.limited == (i > 500))
+                print("PASS search boundary with \(i) matches")
+            }
         }
         let start = DispatchTime.now().uptimeNanoseconds
         let rows = try Listing.read(dir, query: "", deep: false, hidden: false, focused: nil, cancelled: { false })

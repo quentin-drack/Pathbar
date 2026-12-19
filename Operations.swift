@@ -8,7 +8,7 @@ struct Problem: LocalizedError {
 }
 
 // Keep the identity of the item, including symlinks, across clipboard and undo actions.
-struct FileID: Equatable {
+struct FileID: Hashable {
     let device: dev_t
     let inode: ino_t
     let created: Int
@@ -44,6 +44,12 @@ struct Stamp: Equatable {
         changeNanos = st.st_ctimespec.tv_nsec
     }
 
+    // A rename updates ctime. All other tracked fields must remain unchanged.
+    func sameItemAfterRename(as old: Stamp) -> Bool {
+        identity == old.identity && type == old.type && size == old.size
+            && seconds == old.seconds && nanos == old.nanos
+    }
+
     static func tree(_ root: URL) throws -> [String: Stamp] {
         let first = try Stamp(root)
         var manifest = ["": first]
@@ -66,16 +72,34 @@ struct Change {
     let from: URL?
     let to: URL
     let id: FileID?
-    let snapshot: [String: Stamp]?
+    private(set) var snapshot: [String: Stamp]?
+    private let beforeMove: Stamp?
+    private var afterMove: Stamp?
     let originalTrash: URL?
     let originalID: FileID?
-    init(_ from: URL?, _ to: URL, originalTrash: URL? = nil) {
+    init(_ from: URL?, _ to: URL, originalTrash: URL? = nil, beforeMove: Stamp? = nil) {
+        self.beforeMove = beforeMove
+        self.afterMove = beforeMove == nil ? nil : try? Stamp(to)
         self.from = from
         self.to = to
         self.id = FileID(to)
         self.originalTrash = originalTrash
         self.originalID = originalTrash.flatMap(FileID.init)
         snapshot = from == nil || originalTrash != nil ? try? Stamp.tree(to) : nil
+    }
+    // Advance only a fully verified A → B → A transition. Never refresh a whole tree:
+    // modified descendants and edits between either move still block destructive undo.
+    mutating func recordRestoredMove(_ forward: Change, _ back: Change) {
+        // The list and the address field may spell the same parent differently
+        // (e.g. /private/tmp and /tmp). Match the file identity and leaf instead.
+        guard let id, back.id == id, to.lastPathComponent == back.to.lastPathComponent,
+            forward.from?.path == back.to.path, back.from?.path == forward.to.path,
+            let original = forward.beforeMove, let moved = forward.afterMove,
+            let restored = back.afterMove, back.beforeMove == moved,
+            moved.sameItemAfterRename(as: original), restored.sameItemAfterRename(as: moved)
+        else { return }
+        if snapshot?[""] == original { snapshot?[""] = restored }
+        if afterMove == original { afterMove = restored }
     }
     func checkUnmodified() throws {
         guard let saved = snapshot, let now = try? Stamp.tree(to), saved == now else {
@@ -105,6 +129,31 @@ struct Change {
 }
 
 enum Disk {
+    // Recursive search can select a folder and its children in either order.
+    // Preserve the original order of roots and compare whole path components.
+    static func selectionRoots(_ urls: [URL]) -> [URL] {
+        guard urls.count > 1 else { return urls }
+        let paths = Set(urls.map(\.path))
+        var seen = Set<String>()
+        var folders = [String: Bool]()
+        return urls.filter { url in
+            guard seen.insert(url.path).inserted else { return false }
+            var parent = (url.path as NSString).deletingLastPathComponent
+            while !parent.isEmpty {
+                if paths.contains(parent) {
+                    if folders[parent] == nil {
+                        let candidate = URL(fileURLWithPath: parent, isDirectory: false)
+                        folders[parent] = (try? Stamp(candidate).type) == S_IFDIR
+                    }
+                    if folders[parent] == true { return false }
+                }
+                if parent == "/" { break }
+                parent = (parent as NSString).deletingLastPathComponent
+            }
+            return true
+        }
+    }
+
     static func child(_ name: String, of parent: URL) throws -> URL {
         guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             ![".", ".."].contains(name), !name.contains("/"), !name.contains("\0")
@@ -138,6 +187,7 @@ enum Disk {
 
     // Exclusive rename prevents accidental replacement, even when another process writes concurrently.
     static func move(_ source: URL, _ target: URL) throws -> Change {
+        let before = try? Stamp(source)
         let result = source.withUnsafeFileSystemRepresentation { src in
             target.withUnsafeFileSystemRepresentation { dest in
                 renamex_np(src, dest, UInt32(RENAME_EXCL))
@@ -149,7 +199,7 @@ enum Disk {
             if code == EEXIST { throw Problem(tr("This name is taken. Both items were kept.")) }
             throw NSError(domain: NSPOSIXErrorDomain, code: Int(code))
         }
-        return Change(source, target)
+        return Change(source, target, beforeMove: before)
     }
 
     static func transfer(

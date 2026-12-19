@@ -6,7 +6,8 @@ extension Browser {
         (board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? [])
             .filter { $0.isFileURL && ($0.host ?? "").isEmpty }
     }
-    func write(_ urls: [URL], cut: Bool) {
+    func write(_ input: [URL], cut: Bool) {
+        let urls = Disk.selectionRoots(input)
         guard !urls.isEmpty else { return }
         clipboard.clearContents()
         guard clipboard.writeObjects(urls.map { $0 as NSURL }) else {
@@ -65,8 +66,9 @@ extension Browser {
     func transfer(_ urls: [URL], to target: URL, move: Bool, fromClipboard: Bool = false) {
         runTransfer(urls, target: target, move: move, cutMark: fromClipboard ? cutCount : -1)
     }
-    private func runTransfer(_ urls: [URL], target: URL?, move: Bool, cutMark: Int = -1) {
+    private func runTransfer(_ input: [URL], target: URL?, move: Bool, cutMark: Int = -1) {
         guard canWrite else { return }
+        let urls = Disk.selectionRoots(input)
         let title = target == nil ? tr("Duplicating") : (move ? tr("Moving") : tr("Copying"))
         let op = BlockOperation()
         let expected = target.flatMap { FileID($0.resolvingSymlinksInPath()) }
@@ -90,7 +92,7 @@ extension Browser {
         }
     }
     @objc func trash() {
-        let urls = selection
+        let urls = Disk.selectionRoots(selection)
         guard canWrite, !urls.isEmpty else { return }
         let identities = urls.map { FileID($0) }
         let question =
@@ -190,6 +192,19 @@ extension Browser {
                 self.job = nil
                 self.meter.isHidden = true
                 if undoing, let old = self.changes.popLast() {
+                    var restored = [FileID: (Change, Change)]()
+                    for (i, back) in zip(indexes.sorted(), successes) where old[i].from != nil {
+                        if let id = back.id { restored[id] = (old[i], back) }
+                    }
+                    if !restored.isEmpty {
+                        for i in self.changes.indices {
+                            for j in self.changes[i].indices {
+                                if let id = self.changes[i][j].id, let pair = restored[id] {
+                                    self.changes[i][j].recordRestoredMove(pair.0, pair.1)
+                                }
+                            }
+                        }
+                    }
                     let rest = old.indices.filter { !indexes.contains($0) }.map { old[$0] }
                     if !rest.isEmpty { self.changes.append(rest) }
                 } else if !successes.isEmpty {

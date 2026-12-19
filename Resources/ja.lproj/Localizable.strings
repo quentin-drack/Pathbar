@@ -153,3 +153,9 @@
 "⌘L  Path     ⌘F  Search     ⌘T  Tab     Space  Preview" = "⌘L  パス     ⌘F  検索     ⌘T  タブ     スペース  プレビュー";
 "Completed" = "完了";
 "Restore originals and trash transferred copies?" = "元の項目を復元し、転送したコピーをゴミ箱に入れますか？";
+"Folder Access…" = "フォルダへのアクセス…";
+"To avoid separate folder prompts, add this copy of Pathbar in System Settings → Privacy & Security → Full Disk Access. You can turn it off there too. This also allows access to private data such as email. Restart Pathbar if prompted." = "フォルダごとの確認を省くには、「システム設定」→「プライバシーとセキュリティ」→「フルディスクアクセス」にこの Pathbar を追加します。ここで解除もできます。メールなどの個人データにもアクセスできるようになります。求められた場合は Pathbar を再起動してください。";
+"To keep per-folder permissions, just continue." = "フォルダごとの許可を維持するには「続ける」をクリックします。";
+"Set Up Full Disk Access…" = "フルディスクアクセスを設定…";
+"Finder will select this app. Drag it into the access list or use the + button." = "Finder でこのアプリが選択されます。アクセスリストにドラッグするか、＋ボタンを使ってください。";
+"Continue" = "続ける";

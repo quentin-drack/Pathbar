@@ -16,7 +16,14 @@ where url.pathExtension == "swift" {
     }
 }
 precondition(!keys.isEmpty && tables.contains { $0.lastPathComponent == "en.lproj" })
+let plist = try PropertyListSerialization.propertyList(
+    from: Data(contentsOf: source.appendingPathComponent("Info.plist")), format: nil) as! [String: Any]
+let services = plist["NSServices"] as! [[String: Any]]
+let serviceKey = (services[0]["NSMenuItem"] as! [String: String])["default"]!
 for table in tables {
+    let labels = try PropertyListDecoder().decode([String: String].self,
+        from: Data(contentsOf: table.appendingPathComponent("ServicesMenu.strings")))
+    precondition(labels[serviceKey]?.isEmpty == false, "Missing Finder service label in \(table)")
     let data = try Data(contentsOf: table.appendingPathComponent("Localizable.strings"))
     let translations = try PropertyListDecoder().decode([String: String].self, from: data)
     let diff = keys.symmetricDifference(translations.keys)
@@ -30,3 +37,4 @@ for table in tables {
     }
 }
 print("PASS \(keys.count) messages in \(tables.count) languages")
+print("PASS Finder service label in \(tables.count) languages")

@@ -153,3 +153,9 @@
 "⌘L  Path     ⌘F  Search     ⌘T  Tab     Space  Preview" = "⌘L  路径     ⌘F  搜索     ⌘T  标签页     空格  预览";
 "Completed" = "已完成";
 "Restore originals and trash transferred copies?" = "恢复原件并将已传输的副本移到废纸篓？";
+"Folder Access…" = "文件夹访问权限…";
+"To avoid separate folder prompts, add this copy of Pathbar in System Settings → Privacy & Security → Full Disk Access. You can turn it off there too. This also allows access to private data such as email. Restart Pathbar if prompted." = "如要避免逐个文件夹授权，请在“系统设置”→“隐私与安全性”→“完全磁盘访问权限”中添加此 Pathbar 应用。也可以在此撤销权限。此权限允许访问邮件等私人数据。如有提示，请重新启动 Pathbar。";
+"To keep per-folder permissions, just continue." = "如要保留逐个文件夹授权，请直接点按“继续”。";
+"Set Up Full Disk Access…" = "设置完全磁盘访问权限…";
+"Finder will select this app. Drag it into the access list or use the + button." = "访达会选中此应用。请将它拖入访问列表或使用加号按钮。";
+"Continue" = "继续";

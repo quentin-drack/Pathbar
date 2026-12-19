@@ -21,6 +21,7 @@ extension Browser {
             return m
         }
         let app = menu("Pathbar")
+        item(app, tr("Folder Access…"), #selector(showFolderAccess))
         item(app, tr("Restore tabs on launch"), #selector(toggleRestore(_:))).state = restoreEnabled ? .on : .off
         app.addItem(.separator())
         item(app, tr("Hide Pathbar"), #selector(NSApplication.hide(_:)), "h", responder: true)

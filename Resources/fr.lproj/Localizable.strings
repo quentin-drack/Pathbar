@@ -153,3 +153,9 @@
 "⌘L  Path     ⌘F  Search     ⌘T  Tab     Space  Preview" = "⌘L  Chemin     ⌘F  Rechercher     ⌘T  Onglet     Espace  Aperçu";
 "Completed" = "Terminé";
 "Restore originals and trash transferred copies?" = "Restaurer les originaux et placer les copies transférées dans la Corbeille ?";
+"Folder Access…" = "Accès aux dossiers…";
+"To avoid separate folder prompts, add this copy of Pathbar in System Settings → Privacy & Security → Full Disk Access. You can turn it off there too. This also allows access to private data such as email. Restart Pathbar if prompted." = "Pour éviter une demande par dossier, ajoute cette copie de Pathbar dans Réglages Système → Confidentialité et sécurité → Accès complet au disque. Tu peux aussi y retirer cet accès. Il inclut des données privées comme tes e-mails. Relance Pathbar si macOS le demande.";
+"To keep per-folder permissions, just continue." = "Pour garder les autorisations par dossier, clique simplement sur Continuer.";
+"Set Up Full Disk Access…" = "Configurer l’accès complet au disque…";
+"Finder will select this app. Drag it into the access list or use the + button." = "Le Finder sélectionnera cette app. Glisse-la dans la liste des accès ou utilise le bouton +.";
+"Continue" = "Continuer";
